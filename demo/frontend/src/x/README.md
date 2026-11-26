@@ -81,9 +81,9 @@ mode and never sends a note to X.
   of the pages before it stay.
 - **Schedule.** Pages Functions have no schedule: a visitor's request makes
   the call when the snapshot is old (at the TTL less 10 minutes, or less a
-  tenth of a short TTL). The Worker `demo/x-refresh-worker` asks every 4 hours,
-  so the posts come also when no one visits. Deploy it with the owner's
-  approval (its README).
+  tenth of a short TTL). The Worker `demo/x-refresh-worker` can ask every 4 hours,
+  so that the posts come also when no one visits. It is not deployed, and it
+  needs the owner's approval (its README).
 - **Pages.** `?offset=<n>&limit=<n>` (1 to 50) gives `limit` posts from
   `offset` (0 is the newest), with `total` and `nextOffset` (null at the
   end). Without `limit` the answer has all the posts. The timeline loads 5

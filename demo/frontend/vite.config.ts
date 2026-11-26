@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const DEMO_DIR = import.meta.dirname;
-const LIVE_API_ORIGIN = 'https://speak-to-sign.pages.dev';
+const LIVE_API_ORIGIN = 'https://speak-to-sign-8kf.pages.dev';
 
 // Makes .env.local from .env.example when missing, so `pnpm dev` works after `git clone`.
 if (!existsSync(path.join(DEMO_DIR, '.env.local')) && existsSync(path.join(DEMO_DIR, '.env.example'))) {

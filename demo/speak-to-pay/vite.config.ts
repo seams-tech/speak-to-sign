@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const APP_DIR = import.meta.dirname;
-const LIVE_API_ORIGIN = 'https://speak-to-sign.pages.dev';
+const LIVE_API_ORIGIN = 'https://speak-to-sign-8kf.pages.dev';
 
 if (!existsSync(path.join(APP_DIR, '.env.local')) && existsSync(path.join(APP_DIR, '.env.example'))) {
   copyFileSync(path.join(APP_DIR, '.env.example'), path.join(APP_DIR, '.env.local'));

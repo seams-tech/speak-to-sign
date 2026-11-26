@@ -30,7 +30,7 @@ To start Vite and Caddy in separate terminals instead:
 ```bash
 cd demo/speak-to-pay
 pnpm install
-pnpm dev         # Vite on http://localhost:5280 (/api/* → speak-to-sign.pages.dev)
+pnpm dev         # Vite on http://localhost:5280 (/api/* → speak-to-sign-8kf.pages.dev)
 pnpm dev:https   # Caddy on https://localhost:5443 → 5280
 ```
 

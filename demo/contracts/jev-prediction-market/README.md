@@ -563,7 +563,7 @@ NEAR AI) gave a YES probability of N%."
 
 ## Demo script
 
-What a judge can do on the demo page (<https://speak-to-sign.pages.dev/>):
+What a judge can do on the demo page (<https://speak-to-sign-8kf.pages.dev/>):
 
 1. **Get money.** The setup card's faucet gives a new account 0.3 NEAR and 2
    USDC in one transaction (`seams-faucet.testnet`, from the demo page

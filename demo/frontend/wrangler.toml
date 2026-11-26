@@ -1,4 +1,4 @@
-# Cloudflare Pages project for the Community Notes demo.
+# Cloudflare Pages project for the Community Notes demo, in the Cloudflare account seamsadmin.
 # functions/api/voice-command.ts and functions/api/x/eligible-posts.ts use the secret NEAR_AI_API_KEY
 # (NEAR AI's JEV and chat model), or TYPESAFE_API_KEY for JEV at Typesafe.
 # functions/api/voice-verify.ts needs the OutLayer settings of the Seams staging verify route:
@@ -20,14 +20,14 @@ compatibility_date = "2026-11-01"
 # six times a day in all (namespace "seams-voice-intents-x-cache").
 [[kv_namespaces]]
 binding = "X_CACHE"
-id = "1a59a845916b4d119b037adeb871ab6c"
+id = "f54a18bb504945c8ac3ec346aded3aad"
 
 # The accounts that each network (IP address) got from /api/faucet in each day, for its limit
 # of 10 accounts in one day (namespace "speak-to-sign-faucet-limits"). The faucet does not run
 # without it.
 [[kv_namespaces]]
 binding = "FAUCET_LIMITS"
-id = "2857303a21af46678ef1de86a270caee"
+id = "3410ee1f7cd741c99b03b184ea4a034e"
 
 [vars]
 # Posts for each call to X: 100, the most that X gives (the route's default is 10). The route

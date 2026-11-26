@@ -383,6 +383,6 @@ The note market and the faucet run the reproducible builds of commit
 
 Enrollment (three recordings of the owner) and a spoken note, rating or bet
 need a person, a passkey and a microphone. The demo video shows them. To try
-them, open <https://speak-to-sign.pages.dev/>, or run the demo page
+them, open <https://speak-to-sign-8kf.pages.dev/>, or run the demo page
 yourself (`demo/frontend/README.md`).
 

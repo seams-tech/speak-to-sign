@@ -7,7 +7,7 @@
 //    .env.example when it is missing (the public settings of the demo's Seams project).
 // 2. Starts each needed server when its port is free:
 //    - the API (`pnpm site` with `.dev.vars` only): wrangler on http://localhost:8788. Without
-//      `.dev.vars`, Vite sends `/api/*` to https://speak-to-sign.pages.dev.
+//      `.dev.vars`, Vite sends `/api/*` to https://speak-to-sign-8kf.pages.dev.
 //    - the page: Vite with hot reload (`--force` rebuilds Vite's package cache).
 //    - HTTPS: Caddy, https://localhost:5443 → Vite. Passkeys in the Wallet iframe need HTTPS.
 // 3. Prints the address to open. Ctrl+C stops the servers that it started.
@@ -115,7 +115,7 @@ const localApi =
     : hasDevVars(join(demo, '.dev.vars')));
 
 if (!payMode && !localApi) {
-  say('No keys in demo/frontend/.dev.vars: Vite sends /api/* to https://speak-to-sign.pages.dev.');
+  say('No keys in demo/frontend/.dev.vars: Vite sends /api/* to https://speak-to-sign-8kf.pages.dev.');
 }
 
 // 2. Servers.

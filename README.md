@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/c5d2143f-6bee-426c-b0eb-fde78ff92b1b
 
 | Start here | |
 | --- | --- |
-| Try it | <https://speak-to-sign.pages.dev/>, on a laptop with a microphone. It takes about 2 minutes. |
+| Try it | <https://speak-to-sign-8kf.pages.dev/>, on a laptop with a microphone. It takes about 2 minutes. |
 | Judges | [`JUDGES.md`](JUDGES.md): the short path to see it work and to check each claim. |
 | Demo video | [The demo video](https://x.com/lowerarchy/status/2121206041337835883), in the first post of the thread on X. It is one take of 1 min 50 s. |
 | X post | [The thread on X](https://x.com/lowerarchy/status/2121206041337835883): the demo, how it works, a refusal, and other uses. |
@@ -64,14 +64,14 @@ The demo multisig is for its 2 signers. As evidence that it works: on
 voice, and no verdict on chain holds the spoken words
 ([the live run](demo/contracts/voice-multisig/README.md#live-run-on-testnet)).
 To try the spoken multisig, you need a second person: on
-[`/multisig/`](https://speak-to-sign.pages.dev/multisig/) you create a 2 of 2
+[`/multisig/`](https://speak-to-sign-8kf.pages.dev/multisig/) you create a 2 of 2
 multisig with them.
 
 ## Try it in 2 minutes
 
 You need a browser with passkeys and a microphone.
 
-1. Open <https://speak-to-sign.pages.dev/>.
+1. Open <https://speak-to-sign-8kf.pages.dev/>.
 2. Do the three setup steps on the page: create a wallet (a passkey), set up
    your voice (three short clips), and get testnet NEAR and USDC (the
    faucet).

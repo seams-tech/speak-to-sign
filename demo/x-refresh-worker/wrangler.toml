@@ -15,4 +15,4 @@ preview_urls = false
 crons = ["0 */4 * * *"]
 
 [vars]
-SITE_URL = "https://speak-to-sign.pages.dev"
+SITE_URL = "https://speak-to-sign-8kf.pages.dev"

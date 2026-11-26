@@ -61,7 +61,7 @@ The terms:
 
 You need a browser with passkeys and a microphone.
 
-1. Open <https://speak-to-sign.pages.dev/>.
+1. Open <https://speak-to-sign-8kf.pages.dev/>.
 2. Do the three setup steps: **Create a wallet** (a passkey), **Set up your
    voice** (three short clips) and **Testnet NEAR and USDC** (the faucet).
 3. Turn on the voice bar at the foot of the timeline (**Turn voice commands
@@ -83,7 +83,7 @@ Notes) or `pnpm pay` (Speak to pay). You need Node 24, pnpm (`corepack
 enable`), and Caddy (`brew install caddy`, then `caddy trust` once for HTTPS
 passkeys at `https://localhost:5443`). You need no account and no secret key:
 `.env.example` holds the public Seams staging settings, and Vite proxies
-`/api/*` to `https://speak-to-sign.pages.dev` when `.dev.vars` is absent. See
+`/api/*` to `https://speak-to-sign-8kf.pages.dev` when `.dev.vars` is absent. See
 [`demo/frontend/README.md`](demo/frontend/README.md#run-it-locally) and
 [`demo/speak-to-pay/README.md`](demo/speak-to-pay/README.md#1-run-it-locally).
 
@@ -185,7 +185,7 @@ The details are in
 **For a judge:** the live run above is the evidence that it works. Only the
 2 signers of that multisig can propose or approve on it. To try it, you
 need a second person, because one voice cannot approve twice. On
-[`/multisig/`](https://speak-to-sign.pages.dev/multisig/), each of you makes
+[`/multisig/`](https://speak-to-sign-8kf.pages.dev/multisig/), each of you makes
 a wallet with a voice. One of you names the account of the other, creates a
 2 of 2 multisig, and sends the page to the other.
 

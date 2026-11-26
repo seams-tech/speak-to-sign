@@ -1,6 +1,6 @@
 # Speak-to-Sign demo site
 
-This folder builds two pages on one origin, `https://speak-to-sign.pages.dev`,
+This folder builds two pages on one origin, `https://speak-to-sign-8kf.pages.dev`,
 live on NEAR testnet. Both use the same Seams project, so one wallet works on
 both.
 
@@ -142,9 +142,10 @@ version and the command that checks it. Two facts belong to this page:
 
 - `package.json` pins the versions of `@seams/wallet`, `@seams/voiceid` and
   `@seams/voice-verdict`. The Wallet host must run the same version.
-- The Seams project is in the staging Seams Console, with the publishable key
-  `seams-voice-intents`. It allows the Pages origin, `https://localhost:5443`
-  and `https://localhost:8443`.
+- The Seams project is in the staging Seams Console. Its publishable key
+  must allow the Pages origin, `https://localhost:5443` and
+  `https://localhost:8443`. The deployed state says if the project of
+  `.env.example` exists.
 
 ## Run it locally
 
@@ -159,7 +160,7 @@ pnpm site        # installs the packages if needed, starts Vite and Caddy, print
 `pnpm site` (`scripts/site.mjs`) needs no key step:
 
 - If `demo/frontend/.env.local` is missing, `pnpm site` and `pnpm dev` copy `.env.example` to `.env.local`. That file holds the public publishable key and environment ID of the demo's Seams project, and the verifier's public audio key (`VITE_VOICE_AUDIO_KEY`).
-- When `demo/frontend/.dev.vars` is missing or empty, Vite sends `/api/*` to the live demo API at `https://speak-to-sign.pages.dev`. Every part works on a fresh clone: the posts from X, the draft notes, JEV in the voice bar, the testnet faucet (3 accounts per IP address), and the voice check of `/multisig/` (for a signer of the multisig).
+- When `demo/frontend/.dev.vars` is missing or empty, Vite sends `/api/*` to the live demo API at `https://speak-to-sign-8kf.pages.dev`. Every part works on a fresh clone: the posts from X, the draft notes, JEV in the voice bar, the testnet faucet (3 accounts per IP address), and the voice check of `/multisig/` (for a signer of the multisig).
 - When you copy `.dev.vars.example` to `.dev.vars` and set keys of your own, `pnpm site` also starts `wrangler pages dev` on port 8788, and Vite sends `/api/*` there instead.
 
 Each local `/api/*` route in `wrangler` needs these keys in `.dev.vars` (only when you run `wrangler` yourself):
@@ -171,7 +172,7 @@ Each local `/api/*` route in `wrangler` needs these keys in `.dev.vars` (only wh
 | Faucet (`/api/faucet`) | `FAUCET_PRIVATE_KEY` of `seams-faucet.testnet`. |
 | Multisig voice check (`/api/voice-verify`) | The `VOICE_OUTLAYER_*` values of the Seams staging verify route. |
 
-The publishable key and environment ID in `.env.example` are public: the live site ships them. They belong to a Development environment on testnet, and they work only from the origins of the demo project (`https://speak-to-sign.pages.dev`, `https://localhost:5443` and `https://localhost:8443`). A site on another origin needs a project of its own. Sign in to the staging Seams Console (<https://staging.console.seams.sh>) with Google or GitHub, make a project, and add the origin to its publishable key. Production Seams Console is at <https://console.wallet.seams.sh>.
+The publishable key and environment ID in `.env.example` are public: the live site ships them. They belong to a Development environment on testnet, and they work only from the origins that the demo project allows (`https://speak-to-sign-8kf.pages.dev`, `https://localhost:5443` and `https://localhost:8443`). [`docs/deployed-state.md`](../../docs/deployed-state.md#the-wallet-and-the-site) says if that project exists. A site on another origin needs a project of its own. Sign in to the staging Seams Console (<https://console.staging.seams.sh>) with Google or GitHub, make a project, and add the origin to its publishable key. Production Seams Console is at <https://console.seams.sh>.
 
 `pnpm site` uses a server that runs already on its port, starts Vite with `--force` (so a new SDK version always replaces Vite's cached copy), and Ctrl+C stops the servers that it started. Stop `pnpm pay` before you run `pnpm site`, because both use `https://localhost:5443`. To run the servers one by one in `demo/frontend/`:
 
@@ -180,7 +181,7 @@ pnpm dev:api     # optional: wrangler pages dev on http://localhost:8788 (needs 
 ```
 
 ```bash
-pnpm dev         # Vite on http://localhost:5173 (/api/* → 8788 with .dev.vars, else speak-to-sign.pages.dev)
+pnpm dev         # Vite on http://localhost:5173 (/api/* → 8788 with .dev.vars, else speak-to-sign-8kf.pages.dev)
 ```
 
 ```bash
@@ -360,6 +361,10 @@ The verifier README says how the check works and who writes the summary:
 
 Ask the project owner before you deploy or add a domain.
 
+The project is in the Cloudflare account `seamsadmin`. Give wrangler that
+account's API token in `CLOUDFLARE_API_TOKEN` and its ID in
+`CLOUDFLARE_ACCOUNT_ID`: a wrangler login can reach another account.
+
 With wrangler (direct upload), from `demo/frontend/`:
 
 ```bash
@@ -386,7 +391,7 @@ Run `wrangler pages deploy` from `demo/frontend/`, so that it finds `functions/`
 `--branch main` makes it the production deployment. Without it, wrangler uses
 the git branch, and the page gets a preview origin that staging does not allow.
 
-The live origin is `https://speak-to-sign.pages.dev`. Seams staging must
+The live origin is `https://speak-to-sign-8kf.pages.dev`. Seams staging must
 allow it (CORS and the project's allowed origins), and also
 `https://localhost:5443` and `https://localhost:8443` for local runs. If Cloudflare gives the project another
 `pages.dev` name, staging must allow that name instead.

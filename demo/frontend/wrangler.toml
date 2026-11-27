@@ -16,11 +16,9 @@ name = "speak-to-sign"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-11-01"
 
-# One snapshot of /api/x/eligible-posts for all Cloudflare locations, so that the route calls X
-# six times a day in all (namespace "seams-voice-intents-x-cache").
-[[kv_namespaces]]
-binding = "X_CACHE"
-id = "f54a18bb504945c8ac3ec346aded3aad"
+# The live project has no X keys, no OutLayer settings and no X_CACHE since 2026-11-27: the owner
+# stopped the X API and OutLayer funding, so /api/x/eligible-posts and /api/voice-verify answer
+# 503. See docs/deployed-state.md.
 
 # The accounts that each network (IP address) got from /api/faucet in each day, for its limit
 # of 10 accounts in one day (namespace "speak-to-sign-faucet-limits"). The faucet does not run
@@ -28,11 +26,3 @@ id = "f54a18bb504945c8ac3ec346aded3aad"
 [[kv_namespaces]]
 binding = "FAUCET_LIMITS"
 id = "3410ee1f7cd741c99b03b184ea4a034e"
-
-[vars]
-# Posts for each call to X: 100, the most that X gives (the route's default is 10). The route
-# calls X each 4 hours. About 45 posts enter X's list in 4 hours, so 100 posts a call miss none.
-# X bills each post and author that it returns, once a day: about $5 a day (src/x/README.md,
-# "Cost"). About half of the new posts pass the subject filter (science, technology, business,
-# politics).
-X_ELIGIBLE_MAX = "100"

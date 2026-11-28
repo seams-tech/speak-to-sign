@@ -220,8 +220,8 @@ The default rule is exact: the heard tokens equal the rendered tokens. A
 rating, a merge approval and a multisig confirmation always need the exact
 words.
 
-Two kinds of forgiveness exist. Each one applies only to words that hold no
-value.
+Three kinds of forgiveness exist. Each one applies only to words that hold
+no value, or to a word that sounds like only one grammar word in its slot.
 
 - **Send sentence** (also the send part of a multisig proposal):
   - "sent" or "sends" as the first word counts as "send".
@@ -231,6 +231,11 @@ value.
   - A receiver that is one sound from a known account counts as that
     account. The known accounts are the receiver and the contacts.
   - The amount and the receiver are still compared with the request.
+- **Member proposal** ("approve proposal seven add member …"): "ad" or
+  "at" as the action word directly before "member" counts as "add". The
+  only other word in that slot is "remove", which neither word sounds like.
+  The member's words do not change, and they are still compared with the
+  request.
 - **Note summary** of 4 words or more: one word changed or dropped passes,
   if the heard words are still closer to the summary than to every near
   miss.

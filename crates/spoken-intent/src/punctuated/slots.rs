@@ -1,4 +1,5 @@
-//! The slot rules of a send sentence: the verb, the amount and the unit.
+//! The slot rules: the verb, the amount and the unit of a send sentence, and
+//! the action word of a member proposal.
 
 use alloc::vec::Vec;
 
@@ -30,6 +31,27 @@ pub(super) const AMOUNT_SOUND_ALIKES: [(&str, &str); 7] = [
     ("won", "one"),
     ("ate", "eight"),
 ];
+
+/// Words that Whisper writes for "add" as the action word of a member
+/// proposal ("Ad member", "at member"). The only grammar words before
+/// "member" are "add" and "remove", and no word here sounds like "remove",
+/// so a word in this slot cannot change which member proposal is read.
+pub(super) const ADD_SOUND_ALIKES: [&str; 2] = ["ad", "at"];
+
+/// Member action slot rule. `action` starts at the action word of an
+/// approval, after "approve proposal <number>". If the action word is in
+/// [`ADD_SOUND_ALIKES`] and "member" follows it, it becomes "add".
+///
+/// The rule changes only that one word. The account words after "member"
+/// keep their words, so a member `ad.testnet` stays "ad dot testnet", and
+/// the caller still compares the member with the request.
+pub(super) fn member_action_slot(action: &mut [SpokenToken]) {
+    if let [verb, member, ..] = action {
+        if member.as_str() == "member" && ADD_SOUND_ALIKES.contains(&verb.as_str()) {
+            *verb = SpokenToken::from_static("add");
+        }
+    }
+}
 
 /// Amount slot rule. Whisper writes the spoken amount "two" as "to" or
 /// "too" ("Send to near to alice testnet"). In "send to near to …" or

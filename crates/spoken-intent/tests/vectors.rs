@@ -650,7 +650,7 @@ fn parse_vectors() -> Value {
 
 /// Whisper-style transcripts, with contacts that hold no two
 /// confusable keys.
-const PUNCTUATED_CASES: [&str; 45] = [
+const PUNCTUATED_CASES: [&str; 47] = [
     // An amount with a symbol (a summary of a note, a transaction or a
     // confirmation). The last one has no single spoken form.
     "Pay $40 for two books.",
@@ -674,6 +674,10 @@ const PUNCTUATED_CASES: [&str; 45] = [
     "Approve proposal 999 set verifier version 115-54 compass meadow.",
     "Approve proposal 999 set verifier version 1,037,465 compass meadow",
     "Approved proposal 7 add member pay_roll2.testnet tiger piano",
+    // "ad" or "at" as the action word of a member proposal is "add"; an
+    // account word "ad" keeps its word.
+    "Approve proposal 7 Ad Member ad.testnet.",
+    "Approve proposal 7 at member alice.testnet",
     "send $25 to alice.testnet",
     "Send to near to alice testnet.",
     "Send too near to alice.testnet",

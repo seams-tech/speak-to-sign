@@ -18,7 +18,7 @@ use crate::{normalize, SpokenAccount};
 
 use recipient::match_recipient;
 pub(crate) use slots::SEND_FORMS;
-use slots::{two_heard_as_to, unit_slot};
+use slots::{member_action_slot, two_heard_as_to, unit_slot};
 use text_step::clean_punctuated;
 
 /// Whole-word aliases: a word that Whisper writes for a grammar word. No
@@ -89,6 +89,10 @@ pub enum PunctuatedRefusal {
 /// number. [`crate::parse_transfer`] and the caller still compare the amount
 /// and the receiver with the request.
 ///
+/// Member action rule, only in "approve proposal <number> <action> member
+/// …": an action word that Whisper writes for "add" ("ad", "at") becomes
+/// "add". The member's words after "member" keep their words.
+///
 /// Recipient step: if a token "to" follows, the tokens after the first "to"
 /// must match exactly one account in `contacts` by [`crate::phonetic_key`].
 /// They are then replaced by the spoken tokens of that account. The match
@@ -112,9 +116,10 @@ pub enum PunctuatedRefusal {
 /// recipient step writes the contact's words, and a refusal shows them.
 ///
 /// `contacts` must hold no two confusable keys; the caller checks this.
-/// Other sentences (a note, a rating, a merge, any other multisig approval)
-/// have no slot rules and no recipient step. [`crate::parse_transfer`] with
-/// the same `contacts` then reads a transfer.
+/// Other sentences (a note, a rating, a merge, a multisig approval that is
+/// not a transfer or a member proposal) have no slot rules and no recipient
+/// step. [`crate::parse_transfer`] with the same `contacts` then reads a
+/// transfer.
 pub fn normalize_punctuated(
     transcript: &str,
     contacts: &[SpokenAccount],
@@ -125,9 +130,13 @@ pub fn normalize_punctuated(
         send_slots(&mut tokens);
         return match_recipient(tokens, contacts);
     }
-    let Some(start) = approved_transfer_start(&tokens) else {
+    let Some(start) = proposal_action_start(&tokens) else {
         return Ok(tokens);
     };
+    if !is_send_form(tokens.get(start)) {
+        member_action_slot(&mut tokens[start..]);
+        return Ok(tokens);
+    }
     let mut send = tokens.split_off(start);
     send_slots(&mut send);
     let send = match match_recipient(send.clone(), contacts) {
@@ -150,8 +159,8 @@ fn send_slots(tokens: &mut Vec<SpokenToken>) {
     unit_slot(tokens);
 }
 
-/// The index of the verb in "approve proposal <number words> send …".
-fn approved_transfer_start(tokens: &[SpokenToken]) -> Option<usize> {
+/// The index of the action word in "approve proposal <number words> …".
+fn proposal_action_start(tokens: &[SpokenToken]) -> Option<usize> {
     let word = |index: usize| tokens.get(index).map(SpokenToken::as_str);
     if word(0) != Some("approve") || word(1) != Some("proposal") {
         return None;
@@ -160,14 +169,13 @@ fn approved_transfer_start(tokens: &[SpokenToken]) -> Option<usize> {
         .iter()
         .take_while(|token| is_number_word(token.as_str()))
         .count();
-    let start = 2 + number_words;
-    (number_words > 0 && is_send_form(tokens.get(start))).then_some(start)
+    (number_words > 0).then_some(2 + number_words)
 }
 
 #[cfg(test)]
 mod tests {
     use super::recipient::TESTNET_SOUND_ALIKES;
-    use super::slots::{AMOUNT_SOUND_ALIKES, UNIT_SOUND_ALIKES};
+    use super::slots::{ADD_SOUND_ALIKES, AMOUNT_SOUND_ALIKES, UNIT_SOUND_ALIKES};
     use super::*;
 
     /// The fixed words of every rendered request, near miss and account
@@ -229,7 +237,8 @@ mod tests {
             .iter()
             .chain(&UNIT_SOUND_ALIKES)
             .chain(AMOUNT_SOUND_ALIKES.iter().map(|(heard, _)| heard))
-            .chain(&TESTNET_SOUND_ALIKES);
+            .chain(&TESTNET_SOUND_ALIKES)
+            .chain(&ADD_SOUND_ALIKES);
         for word in slot_words {
             assert!(!grammar(word), "{word}");
         }

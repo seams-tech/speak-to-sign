@@ -4,8 +4,9 @@
 pub mod support;
 
 use spoken_intent::{
-    normalize, normalize_punctuated, parse_transfer, render, Network, ParseRefusal, ParseResult,
-    ProposalV1, PunctuatedRefusal, SpokenAccount, SpokenBranch, SpokenRequestV1, SpokenSummary,
+    normalize, normalize_punctuated, parse_transfer, render, spoken_text, Network, ParseRefusal,
+    ParseResult, ProposalV1, PunctuatedRefusal, SpokenAccount, SpokenBranch, SpokenRequestV1,
+    SpokenSummary,
 };
 use support::{account, contacts, near, near_account, parsed, MULTISIG_SALT};
 
@@ -481,4 +482,98 @@ fn approved_transfers_read_their_send_part_like_a_send_sentence() {
             "{heard}"
         );
     }
+}
+
+#[test]
+fn member_approvals_read_ad_or_at_as_add() {
+    let approval = |proposal: ProposalV1| {
+        render(&SpokenRequestV1::MultisigApproval {
+            network: Network::Testnet,
+            owner: near_account("owner.testnet"),
+            multisig: near_account("multisig.testnet"),
+            proposal_id: 13,
+            proposal,
+            salt: MULTISIG_SALT,
+        })
+        .spoken
+    };
+    let add = |member: &str| {
+        approval(ProposalV1::AddMember {
+            member: account(member),
+        })
+    };
+    let remove = |member: &str| {
+        approval(ProposalV1::RemoveMember {
+            member: account(member),
+        })
+    };
+    let read = |heard: &str| normalize_punctuated(heard, &[]).expect(heard);
+
+    // Whisper large-v3-turbo writes "Ad Member" or "at Member" for "add member".
+    for heard in [
+        "Approve proposal 13, add member alice.testnet.",
+        "Approve proposal 13 Ad member alice dot testnet",
+        "Approved Proposal 13 Ad Member Alice.Testnet",
+        "Approve proposal thirteen, at Member alice.testnet.",
+    ] {
+        assert_eq!(read(heard), add("alice.testnet"), "{heard}");
+    }
+
+    // An account word "ad" or "at" keeps its word.
+    for (heard, member) in [
+        ("Approve proposal 13 Ad member ad.testnet", "ad.testnet"),
+        ("Approve proposal 13 at member at.testnet", "at.testnet"),
+        ("Approve proposal 13 add member ad.testnet", "ad.testnet"),
+    ] {
+        assert_eq!(read(heard), add(member), "{heard}");
+    }
+    assert_eq!(
+        read("Approve proposal 13 remove member ad.testnet"),
+        remove("ad.testnet")
+    );
+
+    // Only the action word directly after "approve proposal <number>" and
+    // directly before "member" changes.
+    for (heard, words) in [
+        ("Ad member alice.testnet", "ad member alice dot testnet"),
+        (
+            "Reject proposal 13 ad member alice.testnet",
+            "reject proposal thirteen ad member alice dot testnet",
+        ),
+        (
+            "Approve proposal ad member alice.testnet",
+            "approve proposal ad member alice dot testnet",
+        ),
+        (
+            "Approve proposal 13 ad alice.testnet",
+            "approve proposal thirteen ad alice dot testnet",
+        ),
+        (
+            "Approve proposal 13 ad member alice.testnet and ad member bob.testnet",
+            "approve proposal thirteen add member alice dot testnet and ad member bob dot testnet",
+        ),
+    ] {
+        assert_eq!(spoken_text(&read(heard)), words, "{heard}");
+    }
+
+    // A near miss stays another sentence: "add member" for "remove member".
+    assert_ne!(
+        read("Approve proposal 13 Ad member alice.testnet"),
+        remove("alice.testnet")
+    );
+
+    // A send sentence and the send part of an approval do not change.
+    let ad = [account("ad.testnet")];
+    let tokens = normalize_punctuated("Send 5 NEAR to ad.testnet.", &ad).expect("contact");
+    assert_eq!(spoken_text(&tokens), "send five near to ad dot testnet");
+    assert_eq!(parse_transfer(&tokens, &ad), parsed("ad.testnet", 500));
+    let tokens =
+        normalize_punctuated("Approve proposal 13, send 5 NEAR to ad.testnet.", &ad).expect("send");
+    assert_eq!(
+        tokens,
+        approval(ProposalV1::Transfer {
+            receiver: account("ad.testnet"),
+            amount: near(500),
+        })
+    );
 }

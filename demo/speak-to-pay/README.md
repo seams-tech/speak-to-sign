@@ -68,7 +68,7 @@ The `VITE_*` settings are read at build time.
 | `VITE_SEAMS_PUBLISHABLE_KEY`        | in `.env.example`, required           | The publishable key of your Seams project environment.  |
 | `VITE_SEAMS_PROJECT_ENVIRONMENT_ID` | in `.env.example`, required           | The environment ID of the same Seams project.           |
 | `VITE_SEAMS_WALLET_ORIGIN`          | `https://staging.sign.seams.sh`       | The hosted Seams Wallet.                                |
-| `VITE_SEAMS_RELAYER_URL`            | `https://staging.api.wallet.seams.sh` | The Seams Gateway, which also serves the verify route.  |
+| `VITE_SEAMS_RELAYER_URL`            | `https://staging.api.seams.sh` | The Seams Gateway, which also serves the verify route.  |
 | `VITE_NEAR_RPC_URL`                 | `https://test.rpc.fastnear.com`       | NEAR testnet RPC for the balance check.                 |
 
 Only the Seams staging deployment serves the Speak-to-Sign verify route.

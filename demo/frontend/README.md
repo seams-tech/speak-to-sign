@@ -257,7 +257,7 @@ for `pnpm dev`, or in `demo/frontend/.env.production.local` for a build (see `.e
 | `VITE_SEAMS_PUBLISHABLE_KEY`        | in `.env.example`: required for the Wallet |
 | `VITE_SEAMS_PROJECT_ENVIRONMENT_ID` | in `.env.example`: required for the Wallet |
 | `VITE_SEAMS_WALLET_ORIGIN`          | `https://staging.sign.seams.sh`       |
-| `VITE_SEAMS_RELAYER_URL`            | `https://staging.api.wallet.seams.sh` |
+| `VITE_SEAMS_RELAYER_URL`            | `https://staging.api.seams.sh` |
 | `VITE_NOTES_CONTRACT`               | `notes.seams-v1.testnet`              |
 | `VITE_MULTISIG_CONTRACT`            | `voice-multisig-3.seams-v1.testnet`   |
 | `VITE_MULTISIG_FACTORY`             | `voice-multisig-factory.seams-v1.testnet` |

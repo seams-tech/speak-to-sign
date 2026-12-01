@@ -34,7 +34,7 @@ export const config = {
     publishableKey: env(e.VITE_SEAMS_PUBLISHABLE_KEY),
     projectEnvironmentId: env(e.VITE_SEAMS_PROJECT_ENVIRONMENT_ID),
     walletOrigin: env(e.VITE_SEAMS_WALLET_ORIGIN, 'https://staging.sign.seams.sh'),
-    relayerUrl: env(e.VITE_SEAMS_RELAYER_URL, 'https://staging.api.wallet.seams.sh'),
+    relayerUrl: env(e.VITE_SEAMS_RELAYER_URL, 'https://staging.api.seams.sh'),
   },
 };
 

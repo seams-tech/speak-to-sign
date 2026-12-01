@@ -7,7 +7,7 @@ import { voiceIdAuthMethod } from '@seams/voiceid';
    serves the verify route. The defaults are the Seams staging deployment. */
 
 const DEFAULT_WALLET_ORIGIN = 'https://staging.sign.seams.sh';
-const DEFAULT_RELAYER_URL = 'https://staging.api.wallet.seams.sh';
+const DEFAULT_RELAYER_URL = 'https://staging.api.seams.sh';
 const DEFAULT_NEAR_RPC_URL = 'https://test.rpc.fastnear.com';
 
 export type Settings =
